@@ -3,6 +3,9 @@ import type * as Monaco from 'monaco-editor';
 export default (monacoEditor: typeof Monaco): void => {
   monacoEditor.languages.register({ id: 'mermaid' });
 
+
+  const mermaidCommentRegex = /(?<!["'])%%(?![^"']*["']\)).*$/;
+
   const requirementDiagrams = [
     'requirement',
     'functionalRequirement',
@@ -308,7 +311,7 @@ export default (monacoEditor: typeof Monaco): void => {
             },
           },
         ],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
         [/\^/, 'delimiter.bracket'],
       ],
       optionsGitGraph: [
@@ -347,7 +350,7 @@ export default (monacoEditor: typeof Monaco): void => {
         [/".*?"/, 'string'],
         [/\s*\d+/, 'number'],
         [/:/, 'delimiter.bracket'],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
       ],
       flowchart: [
         configDirectiveHandler,
@@ -377,7 +380,7 @@ export default (monacoEditor: typeof Monaco): void => {
         [/:::/, 'transition'],
         [/[;&]/, 'delimiter.bracket'],
         [/".*?"/, 'string'],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
       ],
       sequenceDiagram: [
         configDirectiveHandler,
@@ -423,7 +426,7 @@ export default (monacoEditor: typeof Monaco): void => {
         ],
         [/(--?>?>|--?[)x])[+-]?/, 'transition'],
         [/(:)([^:\n]*?$)/, ['delimiter.bracket', 'string']],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
       ],
       sequenceDiagramLinksProps: [
         // [/^:/, { token: 'delimiter.bracket', nextEmbedded: 'json' }],
@@ -459,7 +462,7 @@ export default (monacoEditor: typeof Monaco): void => {
             },
           },
         ],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
         [
           /(<<)(.+?)(>>)/,
           ['delimiter.bracket', 'annotation', 'delimiter.bracket'],
@@ -495,7 +498,7 @@ export default (monacoEditor: typeof Monaco): void => {
         ],
         [/,/, 'delimiter.bracket'],
         [/(^\s*.+?)(:)([^:]*?)$/, ['string', 'delimiter.bracket', 'variable']],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
       ],
       gantt: [
         configDirectiveHandler,
@@ -511,7 +514,7 @@ export default (monacoEditor: typeof Monaco): void => {
             },
           },
         ],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
         [/:/, 'delimiter.bracket'],
       ],
       stateDiagram: [
@@ -537,7 +540,7 @@ export default (monacoEditor: typeof Monaco): void => {
         [/".*?"/, 'string'],
         [/(:)([^:\n]*?$)/, ['delimiter.bracket', 'string']],
         [/{|}/, 'delimiter.bracket'],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
         [/-->/, 'transition'],
         [/\[.*?]/, 'string'],
       ],
@@ -553,7 +556,7 @@ export default (monacoEditor: typeof Monaco): void => {
         [/(:)(.*?$)/, ['delimiter.bracket', 'string']],
         [/:|{|}/, 'delimiter.bracket'],
         [/([a-zA-Z]+)(\s+[a-zA-Z]+)/, ['type', 'variable']],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
         [/[a-zA-Z_-][\w$]*/, 'variable'],
       ],
       requirementDiagram: [
@@ -570,7 +573,7 @@ export default (monacoEditor: typeof Monaco): void => {
           },
         ],
         [/:|{|}|\//, 'delimiter.bracket'],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
         [/".*?"/, 'string'],
       ],
       c4Diagram: [
@@ -587,7 +590,7 @@ export default (monacoEditor: typeof Monaco): void => {
             },
           },
         ],
-        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [mermaidCommentRegex, 'comment'],
       ],
       c4DiagramParenthesis: [
         [/,/, 'delimiter.bracket'],
