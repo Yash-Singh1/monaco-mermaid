@@ -12,15 +12,16 @@ export default (monacoEditor: typeof Monaco): void => {
     'designConstraint',
   ];
 
-  const keywords: {
-    [key: string]: {
+  const keywords: Record<
+    string,
+    {
       typeKeywords: string[];
       blockKeywords: string[];
       keywords: string[];
-    };
-  } = {
+    }
+  > = {
     flowchart: {
-      typeKeywords: ['flowchart', 'flowchart-v2', 'graph'],
+      typeKeywords: ['flowchart', 'flowchart-v2', 'flowchart-elk', 'graph'],
       blockKeywords: ['subgraph', 'end'],
       keywords: [
         'TB',
@@ -230,6 +231,99 @@ export default (monacoEditor: typeof Monaco): void => {
         'RelIndex',
       ],
     },
+    mindmap: {
+      typeKeywords: ['mindmap'],
+      blockKeywords: [],
+      keywords: ['root', 'icon', 'class'],
+    },
+    timeline: {
+      typeKeywords: ['timeline'],
+      blockKeywords: ['section'],
+      keywords: ['title', 'accDescription'],
+    },
+    sankey: {
+      typeKeywords: ['sankey', 'sankey-beta'],
+      blockKeywords: [],
+      keywords: [],
+    },
+    quadrantChart: {
+      typeKeywords: ['quadrantChart'],
+      blockKeywords: [],
+      keywords: [
+        'title',
+        'x-axis',
+        'y-axis',
+        'quadrant-1',
+        'quadrant-2',
+        'quadrant-3',
+        'quadrant-4',
+        'classDef',
+      ],
+    },
+    xychart: {
+      typeKeywords: ['xychart-beta', 'xychart'],
+      blockKeywords: [],
+      keywords: [
+        'title',
+        'x-axis',
+        'y-axis',
+        'line',
+        'bar',
+        'horizontal',
+        'vertical',
+      ],
+    },
+    block: {
+      typeKeywords: ['block-beta', 'block'],
+      blockKeywords: ['block', 'end'],
+      keywords: ['columns', 'space', 'style', 'classDef', 'class'],
+    },
+    packet: {
+      typeKeywords: ['packet-beta', 'packet'],
+      blockKeywords: [],
+      keywords: [],
+    },
+    kanban: {
+      typeKeywords: ['kanban'],
+      blockKeywords: [],
+      keywords: ['assigned', 'ticket', 'priority'],
+    },
+    architecture: {
+      typeKeywords: ['architecture-beta', 'architecture'],
+      blockKeywords: [],
+      keywords: [
+        'group',
+        'service',
+        'junction',
+        'cloud',
+        'database',
+        'disk',
+        'internet',
+        'server',
+        'in',
+      ],
+    },
+    radar: {
+      typeKeywords: ['radar-beta', 'radar'],
+      blockKeywords: [],
+      keywords: [
+        'title',
+        'axis',
+        'curve',
+        'showLegend',
+        'max',
+        'min',
+        'graticule',
+        'ticks',
+        'circle',
+        'polygon',
+      ],
+    },
+    treemap: {
+      typeKeywords: ['treemap-beta', 'treemap'],
+      blockKeywords: [],
+      keywords: ['classDef', 'class'],
+    },
   };
 
   const configDirectiveHandler = [
@@ -264,7 +358,11 @@ export default (monacoEditor: typeof Monaco): void => {
         [/^\s*gitGraph/m, 'typeKeyword', 'gitGraph'],
         [/^\s*info/m, 'typeKeyword', 'info'],
         [/^\s*pie/m, 'typeKeyword', 'pie'],
-        [/^\s*(flowchart|flowchart-v2|graph)/m, 'typeKeyword', 'flowchart'],
+        [
+          /^\s*(flowchart|flowchart-v2|flowchart-elk|graph)/m,
+          'typeKeyword',
+          'flowchart',
+        ],
         [/^\s*sequenceDiagram/, 'typeKeyword', 'sequenceDiagram'],
         [/^\s*classDiagram(-v2)?/, 'typeKeyword', 'classDiagram'],
         [/^\s*journey/, 'typeKeyword', 'journey'],
@@ -277,8 +375,26 @@ export default (monacoEditor: typeof Monaco): void => {
           'typeKeyword',
           'c4Diagram',
         ],
+        [/^\s*mindmap/m, 'typeKeyword', 'mindmap'],
+        [/^\s*timeline/m, 'typeKeyword', 'timeline'],
+        [/^\s*sankey(-beta)?/m, 'typeKeyword', 'sankey'],
+        [/^\s*quadrantChart/m, 'typeKeyword', 'quadrantChart'],
+        [/^\s*xychart(-beta)?/m, 'typeKeyword', 'xychart'],
+        [/^\s*block(-beta)?/m, 'typeKeyword', 'block'],
+        [/^\s*packet(-beta)?/m, 'typeKeyword', 'packet'],
+        [/^\s*kanban/m, 'typeKeyword', 'kanban'],
+        [/^\s*architecture(-beta)?/m, 'typeKeyword', 'architecture'],
+        [/^\s*radar(-beta)?/m, 'typeKeyword', 'radar'],
+        [/^\s*treemap(-beta)?/m, 'typeKeyword', 'treemap'],
+        [
+          /^---$/,
+          { token: 'keyword', next: '@frontmatter', nextEmbedded: 'yaml' },
+        ],
         configDirectiveHandler,
         [/%%[^${].*$/, 'comment'],
+      ],
+      frontmatter: [
+        [/^---$/, { token: 'keyword', next: '@pop', nextEmbedded: '@pop' }],
       ],
       configDirective: [
         [/%%$/, { token: 'string', next: '@pop', nextEmbedded: '@pop' }],
@@ -594,6 +710,307 @@ export default (monacoEditor: typeof Monaco): void => {
         [/\)/, { next: '@pop', token: 'delimiter.bracket' }],
         [/[^,)]/, 'string'],
       ],
+      mindmap: [
+        configDirectiveHandler,
+        [/::icon\(.*?\)/, 'annotation'],
+        [/:::[\w]+/, 'annotation'],
+        [/\(\(.*?\)\)/, 'string'], // cloud shape
+        [/\(.*?\)/, 'string'], // rounded square
+        [/\[.*?\]/, 'string'], // square
+        [/\{\{.*?\}\}/, 'string'], // hexagon
+        [/\)\).*?\(\(/, 'string'], // bang shape
+        [
+          /[a-zA-Z][\w$]*/,
+          {
+            cases: {
+              '@mindmapKeywords': 'keyword',
+              '@default': 'variable',
+            },
+          },
+        ],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+      ],
+      timeline: [
+        configDirectiveHandler,
+        [/(title)(.*)/, ['keyword', 'string']],
+        [/(section)(.*)/, ['typeKeyword', 'string']],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+        [/:/, 'delimiter.bracket'],
+        [
+          /[a-zA-Z][\w$]*/,
+          {
+            cases: {
+              '@timelineBlockKeywords': 'typeKeyword',
+              '@timelineKeywords': 'keyword',
+              '@default': 'variable',
+            },
+          },
+        ],
+      ],
+      sankey: [
+        configDirectiveHandler,
+        [/"[^"]*"/, 'string'],
+        [/'[^']*'/, 'string'],
+        [/,/, 'delimiter.bracket'],
+        [/[\d.]+/, 'number'],
+        [/[a-zA-Z][\w\s]*(?=,)/, 'variable'],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+      ],
+      quadrantChart: [
+        configDirectiveHandler,
+        [/(title)(.*)/, ['keyword', 'string']],
+        [
+          /(x-axis|y-axis)(\s+)(.+?)(-->)(.+)/,
+          ['keyword', '', 'string', 'transition', 'string'],
+        ],
+        [/(x-axis|y-axis)(\s+)(.*)/, ['keyword', '', 'string']],
+        [/(quadrant-[1-4])(\s+)(.*)/, ['keyword', '', 'string']],
+        [/(classDef)(\s+)(\w+)(.*)/, ['keyword', '', 'type', 'string']],
+        [
+          /(\w+)(:::)(\w+)(:)(\s*\[)([^\]]+)(\])/,
+          [
+            'variable',
+            'transition',
+            'type',
+            'delimiter.bracket',
+            'delimiter.bracket',
+            'number',
+            'delimiter.bracket',
+          ],
+        ],
+        [
+          /(\w[\w\s]*?)(:)(\s*\[)([^\]]+)(\])/,
+          [
+            'variable',
+            'delimiter.bracket',
+            'delimiter.bracket',
+            'number',
+            'delimiter.bracket',
+          ],
+        ],
+        [/[\d.]+/, 'number'],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+      ],
+      xychart: [
+        configDirectiveHandler,
+        [/(title)(\s+)(".*?"|[^\n]+)/, ['keyword', '', 'string']],
+        [
+          /(x-axis)(\s+)(".*?"|[\w]+)(\s+)(\d+)(\s*)(-->)(\s*)(\d+)/,
+          [
+            'keyword',
+            '',
+            'string',
+            '',
+            'number',
+            '',
+            'transition',
+            '',
+            'number',
+          ],
+        ],
+        [
+          /(x-axis|y-axis)(\s+)(".*?"|[\w]+)(\s*)(\[)([^\]]+)(\])/,
+          [
+            'keyword',
+            '',
+            'string',
+            '',
+            'delimiter.bracket',
+            'string',
+            'delimiter.bracket',
+          ],
+        ],
+        [/(x-axis|y-axis)(\s+)(".*?"|.*)/, ['keyword', '', 'string']],
+        [
+          /(line|bar)(\s*)(\[)([^\]]+)(\])/,
+          ['keyword', '', 'delimiter.bracket', 'number', 'delimiter.bracket'],
+        ],
+        [/".*?"/, 'string'],
+        [/\[.*?\]/, 'string'],
+        [/[\d.+-]+/, 'number'],
+        [
+          /[a-zA-Z][\w$]*/,
+          {
+            cases: {
+              '@xychartKeywords': 'keyword',
+              '@default': 'variable',
+            },
+          },
+        ],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+      ],
+      block: [
+        configDirectiveHandler,
+        [/(columns)(\s+)(\d+)/, ['keyword', '', 'number']],
+        [/(space)(:\d+)?/, ['keyword', 'number']],
+        [/(style|classDef)(\s+)(\w+)(.*)/, ['keyword', '', 'type', 'string']],
+        [
+          /(class)(\s+)(\w+)(\s+)(\w+)/,
+          ['keyword', '', 'variable', '', 'type'],
+        ],
+        [
+          /(\w+)(\s*)(\[)(".*?")(\])/,
+          ['variable', '', 'delimiter.bracket', 'string', 'delimiter.bracket'],
+        ],
+        [
+          /(\w+)(\s*)(\(\()(".*?")(\)\))/,
+          ['variable', '', 'delimiter.bracket', 'string', 'delimiter.bracket'],
+        ],
+        [
+          /(\w+)(\s*)(\(\[)(".*?")(\]\))/,
+          ['variable', '', 'delimiter.bracket', 'string', 'delimiter.bracket'],
+        ],
+        [
+          /(\w+)(\s*)(\[\[)(".*?")(\]\])/,
+          ['variable', '', 'delimiter.bracket', 'string', 'delimiter.bracket'],
+        ],
+        [/--+>|<--+|--+/, 'transition'],
+        [/".*?"/, 'string'],
+        [/:\d+/, 'number'],
+        [
+          /[a-zA-Z][\w$]*/,
+          {
+            cases: {
+              '@blockBlockKeywords': 'typeKeyword',
+              '@blockKeywords': 'keyword',
+              '@default': 'variable',
+            },
+          },
+        ],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+      ],
+      packet: [
+        configDirectiveHandler,
+        [
+          /(\d+)(-\d+)?(:)(\s*)(".*?")/,
+          ['number', 'number', 'delimiter.bracket', '', 'string'],
+        ],
+        [
+          /(\+\d+)(:)(\s*)(".*?")/,
+          ['number', 'delimiter.bracket', '', 'string'],
+        ],
+        [/".*?"/, 'string'],
+        [/\d+/, 'number'],
+        [/:/, 'delimiter.bracket'],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+      ],
+      kanban: [
+        configDirectiveHandler,
+        [/(@\{)/, { token: 'delimiter.bracket', next: '@kanbanMetadata' }],
+        [
+          /(\w+)(\s*)(\[)([^\]]+)(\])/,
+          ['variable', '', 'delimiter.bracket', 'string', 'delimiter.bracket'],
+        ],
+        [/\[.*?\]/, 'string'],
+        [
+          /[a-zA-Z][\w$]*/,
+          {
+            cases: {
+              '@kanbanKeywords': 'keyword',
+              '@default': 'variable',
+            },
+          },
+        ],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+      ],
+      kanbanMetadata: [
+        [/\}/, { token: 'delimiter.bracket', next: '@pop' }],
+        [/(assigned|ticket|priority)(:)/, ['keyword', 'delimiter.bracket']],
+        [/'[^']*'|"[^"]*"/, 'string'],
+        [/,/, 'delimiter.bracket'],
+        [/[^,}'":]+/, 'string'],
+      ],
+      architecture: [
+        configDirectiveHandler,
+        [/(group|service|junction)(\s+)(\w+)/, ['keyword', '', 'variable']],
+        [
+          /(\()(\w+)(:\w+)?(\))/,
+          [
+            'delimiter.bracket',
+            'annotation',
+            'annotation',
+            'delimiter.bracket',
+          ],
+        ],
+        [
+          /(\[)([^\]]+)(\])/,
+          ['delimiter.bracket', 'string', 'delimiter.bracket'],
+        ],
+        [/(in)(\s+)(\w+)/, ['keyword', '', 'variable']],
+        [/:{[TBLR]}/, 'annotation'],
+        [/:[TBLR]/, 'annotation'],
+        [/<?(--+)>?/, 'transition'],
+        [/\{group\}/, 'annotation'],
+        [
+          /[a-zA-Z][\w$]*/,
+          {
+            cases: {
+              '@architectureKeywords': 'keyword',
+              '@default': 'variable',
+            },
+          },
+        ],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+      ],
+      radar: [
+        configDirectiveHandler,
+        [/(title)(.*)/, ['keyword', 'string']],
+        [/(axis)(\s+)(.*)/, ['keyword', '', 'variable']],
+        [
+          /(curve)(\s+)(\w+)(\s*)(\[)?"?([^\]"{}]+)"?(\])?/,
+          [
+            'keyword',
+            '',
+            'variable',
+            '',
+            'delimiter.bracket',
+            'string',
+            'delimiter.bracket',
+          ],
+        ],
+        [
+          /(curve)(\s+)(\w+)(\s*)(\{)([^}]+)(\})/,
+          [
+            'keyword',
+            '',
+            'variable',
+            '',
+            'delimiter.bracket',
+            'number',
+            'delimiter.bracket',
+          ],
+        ],
+        [/(showLegend)(\s+)(true|false)/, ['keyword', '', 'keyword']],
+        [/(max|min|ticks)(\s+)(\d+)/, ['keyword', '', 'number']],
+        [/(graticule)(\s+)(circle|polygon)/, ['keyword', '', 'keyword']],
+        [/\{[^}]+\}/, 'number'],
+        [/\[[^\]]+\]/, 'string'],
+        [/"[^"]*"/, 'string'],
+        [/[\d.]+/, 'number'],
+        [
+          /[a-zA-Z][\w$]*/,
+          {
+            cases: {
+              '@radarKeywords': 'keyword',
+              '@default': 'variable',
+            },
+          },
+        ],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+      ],
+      treemap: [
+        configDirectiveHandler,
+        [/(classDef)(\s+)(\w+)(.*)/, ['keyword', '', 'type', 'string']],
+        [/(:::)(\w+)/, ['transition', 'type']],
+        [
+          /"([^"]+)"(\s*)(:)(\s*)(\d+)/,
+          ['string', '', 'delimiter.bracket', '', 'number'],
+        ],
+        [/"[^"]*"/, 'string'],
+        [/:\s*\d+/, 'number'],
+        [/\d+/, 'number'],
+        [/%%[^$]([^%]*(?!%%$)%?)*$/, 'comment'],
+      ],
     },
   });
 
@@ -750,6 +1167,198 @@ export default (monacoEditor: typeof Monaco): void => {
           insertTextRules:
             monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
           documentation: 'Git Graph Options',
+        },
+        {
+          label: 'mindmap',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'mindmap',
+            '  root((${1:Central Topic}))',
+            '    ${2:Topic 1}',
+            '      ${3:Subtopic 1}',
+            '      ${4:Subtopic 2}',
+            '    ${5:Topic 2}',
+            '      $0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'Mindmap Diagram',
+        },
+        {
+          label: 'timeline',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'timeline',
+            '    title ${1:History of Events}',
+            '    ${2:2023} : ${3:Event 1}',
+            '         : ${4:Event 2}',
+            '    ${5:2024} : ${6:Event 3}',
+            '    $0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'Timeline Diagram',
+        },
+        {
+          label: 'sankey',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'sankey-beta',
+            '',
+            '${1:Source1},${2:Target1},${3:100}',
+            '${4:Source2},${5:Target2},${6:50}',
+            '$0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'Sankey Diagram',
+        },
+        {
+          label: 'quadrantChart',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'quadrantChart',
+            '    title ${1:Reach and engagement}',
+            '    x-axis ${2:Low Reach} --> ${3:High Reach}',
+            '    y-axis ${4:Low Engagement} --> ${5:High Engagement}',
+            '    quadrant-1 ${6:We should expand}',
+            '    quadrant-2 ${7:Need to promote}',
+            '    quadrant-3 ${8:Re-evaluate}',
+            '    quadrant-4 ${9:May be improved}',
+            '    ${10:Campaign A}: [${11:0.3}, ${12:0.6}]',
+            '    ${13:Campaign B}: [${14:0.45}, ${15:0.23}]',
+            '    $0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'Quadrant Chart',
+        },
+        {
+          label: 'xychart',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'xychart-beta',
+            '    title "${1:Sales Revenue}"',
+            '    x-axis [${2:jan, feb, mar, apr, may}]',
+            '    y-axis "${3:Revenue (in $)}" ${4:0} --> ${5:10000}',
+            '    bar [${6:5000, 6000, 7500, 8200, 9500}]',
+            '    line [${7:5000, 6000, 7500, 8200, 9500}]',
+            '    $0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'XY Chart (Bar/Line)',
+        },
+        {
+          label: 'block',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'block-beta',
+            '    columns ${1:3}',
+            '    ${2:a}["${3:Block A}"]:${4:2}',
+            '    ${5:b}["${6:Block B}"]',
+            '    ${7:c}["${8:Block C}"]',
+            '    $0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'Block Diagram',
+        },
+        {
+          label: 'packet',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'packet-beta',
+            '    0-15: "${1:Source Port}"',
+            '    16-31: "${2:Destination Port}"',
+            '    32-63: "${3:Sequence Number}"',
+            '    $0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'Packet Diagram',
+        },
+        {
+          label: 'kanban',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'kanban',
+            '    ${1:todo}[${2:Todo}]',
+            '        ${3:task1}[${4:Task 1}]',
+            '        ${5:task2}[${6:Task 2}]',
+            '    ${7:inProgress}[${8:In Progress}]',
+            '        ${9:task3}[${10:Task 3}]',
+            '    ${11:done}[${12:Done}]',
+            '        $0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'Kanban Board',
+        },
+        {
+          label: 'architecture',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'architecture-beta',
+            '    group ${1:api}(cloud)[${2:API}]',
+            '',
+            '    service ${3:db}(database)[${4:Database}] in ${1:api}',
+            '    service ${5:server}(server)[${6:Server}] in ${1:api}',
+            '',
+            '    ${3:db}:R -- L:${5:server}',
+            '    $0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'Architecture Diagram',
+        },
+        {
+          label: 'radar',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'radar-beta',
+            '    title "${1:Performance Metrics}"',
+            '    axis ${2:Speed}, ${3:Quality}, ${4:Cost}, ${5:Reliability}, ${6:Flexibility}',
+            '    curve ${7:Product A}{${8:80}, ${9:90}, ${10:70}, ${11:85}, ${12:75}}',
+            '    curve ${13:Product B}{${14:70}, ${15:80}, ${16:90}, ${17:75}, ${18:85}}',
+            '    $0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'Radar Chart (Spider/Polar Chart)',
+        },
+        {
+          label: 'treemap',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            'treemap-beta',
+            '    "${1:Root}"',
+            '        "${2:Category A}"',
+            '            "${3:Item 1}": ${4:100}',
+            '            "${5:Item 2}": ${6:80}',
+            '        "${7:Category B}"',
+            '            "${8:Item 3}": ${9:120}',
+            '            "${10:Item 4}": ${11:60}',
+            '    $0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'Treemap Diagram',
+        },
+        {
+          label: 'frontmatter',
+          kind: monacoEditor.languages.CompletionItemKind.Snippet,
+          insertText: [
+            '---',
+            'config:',
+            '    theme: ${1|default,dark,forest,neutral,base|}',
+            '    look: ${2|classic,handDrawn|}',
+            '---',
+            '$0',
+          ].join('\n'),
+          insertTextRules:
+            monacoEditor.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          documentation: 'YAML Frontmatter Configuration',
         },
         ...keywords.c4Diagram.blockKeywords.map((containerType) => ({
           label: containerType,

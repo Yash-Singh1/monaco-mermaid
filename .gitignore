@@ -6,3 +6,4 @@ package-lock.json
 index.js
 browser.js
 index.d.ts
+.ace-tool/
