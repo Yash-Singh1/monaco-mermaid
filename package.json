@@ -1,27 +1,44 @@
 {
-  "name": "monaco-mermaid",
-  "version": "1.1.0",
+  "name": "monaco-mermaid-ng",
+  "version": "1.0.0",
   "description": "Monaco language and theme support for mermaidJS",
   "main": "index.js",
   "type": "module",
   "types": "index.d.ts",
+  "keywords": [
+    "monaco",
+    "mermaid",
+    "syntax-highlighting",
+    "editor"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AstroAir/monaco-mermaid"
+  },
+  "homepage": "https://github.com/AstroAir/monaco-mermaid#readme",
+  "bugs": {
+    "url": "https://github.com/AstroAir/monaco-mermaid/issues"
+  },
   "scripts": {
-    "build": "tsc index.ts --declaration true --lib es2019,dom --downlevelIteration && mv index.js browser.js && tsc index.ts --lib es2019,dom --target es6 --downlevelIteration --moduleResolution node",
+    "build": "tsc index.ts --declaration true --lib es2019,dom --downlevelIteration && node -e \"require('fs').renameSync('index.js','browser.js')\" && tsc index.ts --lib es2019,dom --target es6 --downlevelIteration --moduleResolution node",
     "dev": "npm run build && watch -p ./index.ts -p ./package.json -c \"npm run build\"",
     "prepublishOnly": "npm run build",
-    "lint": "prettier --check . && eslint . --ext cjs,ts",
-    "lint:fix": "prettier --write . && eslint . --ext cjs,ts --fix"
+    "lint": "prettier --check . && eslint .",
+    "lint:fix": "prettier --write . && eslint . --fix"
   },
   "author": "Yash Singh",
   "license": "MIT",
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^5.4.0",
-    "@typescript-eslint/parser": "^5.4.0",
-    "eslint": "^8.3.0",
-    "eslint-plugin-es": "^4.1.0",
-    "monaco-editor": "^0.34.0",
-    "prettier": "^2.5.0",
-    "typescript": "^4.4.4",
+    "@eslint/js": "^9.18.0",
+    "@stylistic/eslint-plugin": "^5.7.1",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-es-x": "^8.4.1",
+    "globals": "^16.0.0",
+    "monaco-editor": "^0.45.0",
+    "prettier": "^2.8.8",
+    "typescript": "^4.9.5",
+    "typescript-eslint": "^8.21.0",
     "watch-cli": "^0.2.3"
   },
   "peerDependencies": {
