@@ -1,12 +1,26 @@
 {
-  "name": "monaco-mermaid",
-  "version": "1.1.0",
+  "name": "monaco-mermaid-ng",
+  "version": "1.0.0",
   "description": "Monaco language and theme support for mermaidJS",
   "main": "index.js",
   "type": "module",
   "types": "index.d.ts",
+  "keywords": [
+    "monaco",
+    "mermaid",
+    "syntax-highlighting",
+    "editor"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AstroAir/monaco-mermaid"
+  },
+  "homepage": "https://github.com/AstroAir/monaco-mermaid#readme",
+  "bugs": {
+    "url": "https://github.com/AstroAir/monaco-mermaid/issues"
+  },
   "scripts": {
-    "build": "tsc index.ts --declaration true --lib es2019,dom --downlevelIteration && mv index.js browser.js && tsc index.ts --lib es2019,dom --target es6 --downlevelIteration --moduleResolution node",
+    "build": "tsc index.ts --declaration true --lib es2019,dom --downlevelIteration && node -e \"require('fs').renameSync('index.js','browser.js')\" && tsc index.ts --lib es2019,dom --target es6 --downlevelIteration --moduleResolution node",
     "dev": "npm run build && watch -p ./index.ts -p ./package.json -c \"npm run build\"",
     "prepublishOnly": "npm run build",
     "lint": "prettier --check . && eslint .",

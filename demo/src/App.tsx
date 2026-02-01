@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import Editor, { OnMount, loader } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor';
 import mermaid from 'mermaid';
-import initMermaidLanguage from 'monaco-mermaid';
+import initMermaidLanguage from 'monaco-mermaid-ng';
 import { diagramExamples, DiagramExample } from './diagramExamples';
 import './App.css';
 
@@ -75,7 +75,7 @@ function App() {
     <div className="app">
       <header className="header">
         <div className="header-left">
-          <h1>Monaco Mermaid Demo</h1>
+          <h1>Monaco Mermaid NG Demo</h1>
           <span className="subtitle">
             Syntax Highlighting & Code Completion for Mermaid
           </span>
@@ -242,7 +242,7 @@ function App() {
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <h3>Code Completion Demo</h3>
             <p>
-              Monaco Mermaid provides intelligent code completion with snippets.
+              Monaco Mermaid NG provides intelligent code completion with snippets.
             </p>
             <h4>Available Snippets:</h4>
             <ul>
@@ -319,7 +319,7 @@ function App() {
 
       <footer className="footer">
         <p>
-          Monaco Mermaid - Monaco language support for MermaidJS |{' '}
+          Monaco Mermaid NG - Monaco language support for MermaidJS |{' '}
           <a
             href="https://mermaid.js.org/"
             target="_blank"

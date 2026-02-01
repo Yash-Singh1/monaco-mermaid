@@ -1,9 +1,9 @@
-# monaco-mermaid
+# monaco-mermaid-ng
 
-[![npm version](https://img.shields.io/npm/v/monaco-mermaid.svg)](https://www.npmjs.com/package/monaco-mermaid)
+[![npm version](https://img.shields.io/npm/v/monaco-mermaid-ng.svg)](https://www.npmjs.com/package/monaco-mermaid-ng)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[English](./README.md) | [中文](#monaco-mermaid)
+[English](./README.md) | [中文](#monaco-mermaid-ng)
 
 Monaco Editor 的 [MermaidJS](https://mermaid.js.org/) 语言支持 - 提供语法高亮、代码补全和自定义主题。
 
@@ -19,11 +19,11 @@ Monaco Editor 的 [MermaidJS](https://mermaid.js.org/) 语言支持 - 提供语�
 ## 安装
 
 ```bash
-npm install monaco-mermaid
+npm install monaco-mermaid-ng
 # 或
-yarn add monaco-mermaid
+yarn add monaco-mermaid-ng
 # 或
-pnpm add monaco-mermaid
+pnpm add monaco-mermaid-ng
 ```
 
 ## 使用方法
@@ -32,7 +32,7 @@ pnpm add monaco-mermaid
 
 ```js
 import * as monaco from 'monaco-editor';
-import initMermaidLanguage from 'monaco-mermaid';
+import initMermaidLanguage from 'monaco-mermaid-ng';
 
 // 初始化 Mermaid 语言支持
 initMermaidLanguage(monaco);
@@ -50,7 +50,7 @@ const editor = monaco.editor.create(document.getElementById('editor'), {
 ```tsx
 import Editor, { loader } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor';
-import initMermaidLanguage from 'monaco-mermaid';
+import initMermaidLanguage from 'monaco-mermaid-ng';
 
 // 在使用编辑器前初始化
 loader.init().then((monaco) => {

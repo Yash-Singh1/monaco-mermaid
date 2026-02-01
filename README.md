@@ -1,9 +1,9 @@
-# monaco-mermaid
+# monaco-mermaid-ng
 
-[![npm version](https://img.shields.io/npm/v/monaco-mermaid.svg)](https://www.npmjs.com/package/monaco-mermaid)
+[![npm version](https://img.shields.io/npm/v/monaco-mermaid-ng.svg)](https://www.npmjs.com/package/monaco-mermaid-ng)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[English](#monaco-mermaid) | [中文](./README.zh-CN.md)
+[English](#monaco-mermaid-ng) | [中文](./README.zh-CN.md)
 
 Monaco Editor language support for [MermaidJS](https://mermaid.js.org/) - providing syntax highlighting, code completion, and custom themes.
 
@@ -19,11 +19,11 @@ Monaco Editor language support for [MermaidJS](https://mermaid.js.org/) - provid
 ## Installation
 
 ```bash
-npm install monaco-mermaid
+npm install monaco-mermaid-ng
 # or
-yarn add monaco-mermaid
+yarn add monaco-mermaid-ng
 # or
-pnpm add monaco-mermaid
+pnpm add monaco-mermaid-ng
 ```
 
 ## Usage
@@ -32,7 +32,7 @@ pnpm add monaco-mermaid
 
 ```js
 import * as monaco from 'monaco-editor';
-import initMermaidLanguage from 'monaco-mermaid';
+import initMermaidLanguage from 'monaco-mermaid-ng';
 
 // Initialize Mermaid language support
 initMermaidLanguage(monaco);
@@ -50,7 +50,7 @@ const editor = monaco.editor.create(document.getElementById('editor'), {
 ```tsx
 import Editor, { loader } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor';
-import initMermaidLanguage from 'monaco-mermaid';
+import initMermaidLanguage from 'monaco-mermaid-ng';
 
 // Initialize before using the editor
 loader.init().then((monaco) => {

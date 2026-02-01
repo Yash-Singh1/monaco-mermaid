@@ -1,6 +1,6 @@
-# Monaco Mermaid Demo
+# Monaco Mermaid NG Demo
 
-A complete React demonstration application showcasing all features of the `monaco-mermaid` package.
+A complete React demonstration application showcasing all features of the `monaco-mermaid-ng` package.
 
 ## Features Demonstrated
 
@@ -112,7 +112,7 @@ demo/
 
 ```typescript
 import * as monaco from 'monaco-editor';
-import initMermaidLanguage from 'monaco-mermaid';
+import initMermaidLanguage from 'monaco-mermaid-ng';
 
 // Initialize Monaco Mermaid language support
 initMermaidLanguage(monaco);
@@ -132,7 +132,7 @@ const editor = monaco.editor.create(container, {
 - **Monaco Editor** - Code editor
 - **@monaco-editor/react** - React wrapper for Monaco
 - **Mermaid** - Diagram rendering
-- **monaco-mermaid** - Language support (this package)
+- **monaco-mermaid-ng** - Language support (this package)
 - **Vite** - Build tool
 
 ## License

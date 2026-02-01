@@ -1,5 +1,5 @@
 {
-  "name": "monaco-mermaid-demo",
+  "name": "monaco-mermaid-ng-demo",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
     "react-dom": "^18.2.0",
     "@monaco-editor/react": "^4.6.0",
     "mermaid": "^11.4.0",
-    "monaco-mermaid": "file:.."
+    "monaco-mermaid-ng": "file:.."
   },
   "devDependencies": {
     "@types/react": "^18.2.43",
