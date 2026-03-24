@@ -11,3 +11,7 @@ import initEditor from 'monaco-mermaid';
 
 initEditor(monacoEditor); // Defines required themes and languages on given `monacoEditor`
 ```
+
+## Links
+
+[![Hypercommit](https://img.shields.io/badge/Hypercommit-DB2475)](https://hypercommit.com/monaco-mermaid)
